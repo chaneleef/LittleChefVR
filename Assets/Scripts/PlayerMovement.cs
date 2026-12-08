@@ -4,9 +4,7 @@ public class PlayerMovement : MonoBehaviour
 {
     public Transform head;
     public float moveSpeed = 1.5f;
-    public float snapTurnAngle = 45f;
-
-    bool canTurn = true;
+    public float turnSpeed = 90f;
 
     void Update()
     {
@@ -24,21 +22,7 @@ public class PlayerMovement : MonoBehaviour
         Vector3 move = forward * leftStick.y + right * leftStick.x;
         transform.position = transform.position + move * moveSpeed * Time.deltaTime;
 
-        if (canTurn && rightStick.x > 0.7f)
-        {
-            transform.RotateAround(head.position, Vector3.up, snapTurnAngle);
-            canTurn = false;
-        }
-
-        if (canTurn && rightStick.x < -0.7f)
-        {
-            transform.RotateAround(head.position, Vector3.up, -snapTurnAngle);
-            canTurn = false;
-        }
-
-        if (rightStick.x > -0.3f && rightStick.x < 0.3f)
-        {
-            canTurn = true;
-        }
+        float turnAmount = rightStick.x * turnSpeed * Time.deltaTime;
+        transform.RotateAround(head.position, Vector3.up, turnAmount);
     }
 }
