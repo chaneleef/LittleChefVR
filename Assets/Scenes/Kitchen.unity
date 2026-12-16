@@ -667,10 +667,7 @@ PrefabInstance:
       addedObject: {fileID: 161422312}
     - targetCorrespondingSourceObject: {fileID: 8632402093472943033, guid: 0705c9a6d5c28744bb381423b1b4a746, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 161422313}
-    - targetCorrespondingSourceObject: {fileID: 8632402093472943033, guid: 0705c9a6d5c28744bb381423b1b4a746, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 161422316}
+      addedObject: {fileID: 161422319}
   m_SourcePrefab: {fileID: 100100000, guid: 0705c9a6d5c28744bb381423b1b4a746, type: 3}
 --- !u!4 &161422310 stripped
 Transform:
@@ -703,7 +700,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.9243698, y: 0.29713535, z: 0.9298248}
   m_Center: {x: 0, y: 0.14856768, z: 0}
---- !u!114 &161422313
+--- !u!114 &161422319
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -712,37 +709,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 161422311}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88ec404dff07c9941802e2a34be41d99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Plate
-  showPasta: {fileID: 0}
-  showSauce: {fileID: 0}
-  showMeatballs: {fileID: 0}
-  hasPasta: 0
-  hasSauce: 0
-  hasMeatballs: 0
-  allowSauce: 1
-  allowMeat: 1
---- !u!114 &161422316
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 161422311}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2abbfb4c01d9a3d4699e79a03093ae36, type: 3}
+  m_Script: {fileID: 11500000, guid: 2f047d28c9dd9ef4badd95e150dcf9f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Plate
   showPasta: {fileID: 1286943023}
   showSauce: {fileID: 1325944709909725813}
   showMeatballs: {fileID: 57864742}
+  showCheesePizza: {fileID: 1661439625}
+  showPepperoniPizza: {fileID: 1061951721}
   hasPasta: 0
   hasSauce: 0
   hasMeatballs: 0
-  allowSauce: 0
+  hasCheesePizza: 0
+  hasPepperoniPizza: 0
+  allowPasta: 1
+  allowSauce: 1
   allowMeat: 1
+  allowCheesePizza: 1
+  allowPepperoniPizza: 1
 --- !u!1 &173746638
 GameObject:
   m_ObjectHideFlags: 0
@@ -877,7 +861,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6927677777267445098, guid: 2f9fe5104bde69244b907246193708af, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.057
+      value: 0.025
       objectReference: {fileID: 0}
     - target: {fileID: 6927677777267445098, guid: 2f9fe5104bde69244b907246193708af, type: 3}
       propertyPath: m_LocalPosition.y
@@ -923,6 +907,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Show_Cheese
       objectReference: {fileID: 0}
+    - target: {fileID: 8641670781506488563, guid: 2f9fe5104bde69244b907246193708af, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -931,6 +919,11 @@ PrefabInstance:
 --- !u!4 &262459875 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6927677777267445098, guid: 2f9fe5104bde69244b907246193708af, type: 3}
+  m_PrefabInstance: {fileID: 262459874}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &262459876 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8641670781506488563, guid: 2f9fe5104bde69244b907246193708af, type: 3}
   m_PrefabInstance: {fileID: 262459874}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &293838995
@@ -1689,6 +1682,11 @@ MonoBehaviour:
   maxDistance: 1
   rollDistance: 0.1
   testGripHeld: 0
+--- !u!1 &513842992 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1777612475812614653, guid: 77f415426dc464bb4b2d186b2c402d58, type: 3}
+  m_PrefabInstance: {fileID: 393761339}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &513842993 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1432295917832981319, guid: 77f415426dc464bb4b2d186b2c402d58, type: 3}
@@ -1708,7 +1706,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7418630734078323787, guid: d182786c137c5e74d860c456990aa60e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9211127711834995637, guid: d182786c137c5e74d860c456990aa60e, type: 3}
       propertyPath: m_LocalScale.x
@@ -1724,7 +1722,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9211127711834995637, guid: d182786c137c5e74d860c456990aa60e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.053
+      value: 0.048
       objectReference: {fileID: 0}
     - target: {fileID: 9211127711834995637, guid: d182786c137c5e74d860c456990aa60e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1770,6 +1768,11 @@ PrefabInstance:
 --- !u!4 &557219955 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9211127711834995637, guid: d182786c137c5e74d860c456990aa60e, type: 3}
+  m_PrefabInstance: {fileID: 557219954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &557219956 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7418630734078323787, guid: d182786c137c5e74d860c456990aa60e, type: 3}
   m_PrefabInstance: {fileID: 557219954}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &559403810 stripped
@@ -2825,7 +2828,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8448749335069619905, guid: 0309783b63aca724d9c54b2276e6736f, type: 3}
       propertyPath: m_Name
-      value: Show_Meat
+      value: Show_Pepperoni
+      objectReference: {fileID: 0}
+    - target: {fileID: 8448749335069619905, guid: 0309783b63aca724d9c54b2276e6736f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9111956794276850811, guid: 0309783b63aca724d9c54b2276e6736f, type: 3}
       propertyPath: m_LocalScale.x
@@ -2837,7 +2844,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9111956794276850811, guid: 0309783b63aca724d9c54b2276e6736f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.03
+      value: 0.079
       objectReference: {fileID: 0}
     - target: {fileID: 9111956794276850811, guid: 0309783b63aca724d9c54b2276e6736f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2845,7 +2852,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9111956794276850811, guid: 0309783b63aca724d9c54b2276e6736f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.007
+      value: 0.124
       objectReference: {fileID: 0}
     - target: {fileID: 9111956794276850811, guid: 0309783b63aca724d9c54b2276e6736f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2883,6 +2890,11 @@ PrefabInstance:
 --- !u!4 &880007441 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9111956794276850811, guid: 0309783b63aca724d9c54b2276e6736f, type: 3}
+  m_PrefabInstance: {fileID: 880007440}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &880007442 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8448749335069619905, guid: 0309783b63aca724d9c54b2276e6736f, type: 3}
   m_PrefabInstance: {fileID: 880007440}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &891794626 stripped
@@ -2934,7 +2946,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7e56efadcb1e2243a8f063646fbe49b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  plate: {fileID: 161422316}
+  plate: {fileID: 161422319}
+  ovenPan: {fileID: 975136566}
   orderText: {fileID: 975389798}
   timerText: {fileID: 1152729498}
   scoreText: {fileID: 2045611640}
@@ -3204,12 +3217,12 @@ MonoBehaviour:
   pepperoniPizzaPrefab: {fileID: 0}
   pizzaSpot: {fileID: 1237549248}
   panModel: {fileID: 146613997}
-  showDough: {fileID: 0}
-  showSauce: {fileID: 0}
-  showCheese: {fileID: 0}
-  showPepperoni: {fileID: 0}
-  showRawCheesePizza: {fileID: 0}
-  showRawPepperoniPizza: {fileID: 0}
+  showDough: {fileID: 1349926140}
+  showSauce: {fileID: 557219956}
+  showCheese: {fileID: 262459876}
+  showPepperoni: {fileID: 880007442}
+  showRawCheesePizza: {fileID: 1429686629}
+  showRawPepperoniPizza: {fileID: 513842992}
   bakedTint: {r: 0.7, g: 0.55, b: 0.4, a: 1}
   bakeTime: 5
   needsPepperoni: 0
@@ -3607,7 +3620,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8974746312148897079, guid: 60f020c620dc04589aa50936fb93c6ad, type: 3}
       propertyPath: m_Name
-      value: FullPot
+      value: RightControllerInHandAnchor
       objectReference: {fileID: 0}
     - target: {fileID: 8974746312148897079, guid: 60f020c620dc04589aa50936fb93c6ad, type: 3}
       propertyPath: m_IsActive
@@ -3782,6 +3795,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 980373425}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1061951721 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8448749335069619905, guid: 0309783b63aca724d9c54b2276e6736f, type: 3}
+  m_PrefabInstance: {fileID: 7797631936261591283}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1152729496
 GameObject:
   m_ObjectHideFlags: 0
@@ -4407,15 +4425,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2211323447346724556, guid: a61c4fb718d345849a87f7b149837f5a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.044
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 2211323447346724556, guid: a61c4fb718d345849a87f7b149837f5a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.368
+      value: 0.36
       objectReference: {fileID: 0}
     - target: {fileID: 2211323447346724556, guid: a61c4fb718d345849a87f7b149837f5a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.072
+      value: 0.068
       objectReference: {fileID: 0}
     - target: {fileID: 2211323447346724556, guid: a61c4fb718d345849a87f7b149837f5a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4449,6 +4467,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Show_Dough
       objectReference: {fileID: 0}
+    - target: {fileID: 3842164779600309858, guid: a61c4fb718d345849a87f7b149837f5a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4599201617776052639, guid: a61c4fb718d345849a87f7b149837f5a, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -4465,6 +4487,11 @@ PrefabInstance:
 --- !u!4 &1349926139 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2211323447346724556, guid: a61c4fb718d345849a87f7b149837f5a, type: 3}
+  m_PrefabInstance: {fileID: 1349926138}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1349926140 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3842164779600309858, guid: a61c4fb718d345849a87f7b149837f5a, type: 3}
   m_PrefabInstance: {fileID: 1349926138}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1421977439 stripped
@@ -4549,6 +4576,11 @@ PrefabInstance:
 --- !u!4 &1429686628 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1432295917832981319, guid: 77f415426dc464bb4b2d186b2c402d58, type: 3}
+  m_PrefabInstance: {fileID: 1429686627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1429686629 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1777612475812614653, guid: 77f415426dc464bb4b2d186b2c402d58, type: 3}
   m_PrefabInstance: {fileID: 1429686627}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1431506760
@@ -5294,6 +5326,11 @@ MonoBehaviour:
 Transform:
   m_CorrespondingSourceObject: {fileID: 400002, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
   m_PrefabInstance: {fileID: 980373424}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1661439625 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9114726431720743413, guid: eb6f4233a0e577549972f7c97f824a00, type: 3}
+  m_PrefabInstance: {fileID: 4012503742948552770}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1689240741
 GameObject:
