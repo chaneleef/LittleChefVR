@@ -5,10 +5,14 @@ public class OvenPan : MonoBehaviour
     public Ingredient cheesePizzaPrefab;
     public Ingredient pepperoniPizzaPrefab;
     public Transform pizzaSpot;
+    public GameObject panModel;
     public GameObject showDough;
     public GameObject showSauce;
     public GameObject showCheese;
     public GameObject showPepperoni;
+    public GameObject showRawCheesePizza;
+    public GameObject showRawPepperoniPizza;
+    public Color bakedTint = new Color(0.7f, 0.55f, 0.4f);
     public float bakeTime = 5f;
     public bool needsPepperoni = false;
 
@@ -18,6 +22,8 @@ public class OvenPan : MonoBehaviour
     bool hasPepperoni = false;
     bool baking = false;
     float timer = 0f;
+    bool panIsOut = false;
+    Ingredient bakedPizza;
 
     void Start()
     {
@@ -26,6 +32,13 @@ public class OvenPan : MonoBehaviour
 
     void Update()
     {
+        if (panIsOut && bakedPizza == null)
+        {
+            panIsOut = false;
+            ShowModel(panModel);
+            Debug.Log("Oven pan is back");
+        }
+
         if (!baking)
         {
             return;
@@ -41,7 +54,7 @@ public class OvenPan : MonoBehaviour
 
     void OnTriggerStay(Collider other)
     {
-        if (baking)
+        if (baking || panIsOut)
         {
             return;
         }
@@ -90,6 +103,7 @@ public class OvenPan : MonoBehaviour
 
         if (readyToBake)
         {
+            TurnIntoPizza();
             baking = true;
             timer = 0f;
             Debug.Log("Baking pizza");
@@ -106,11 +120,49 @@ public class OvenPan : MonoBehaviour
             prefab = pepperoniPizzaPrefab;
         }
 
-        Ingredient pizza = Instantiate(prefab, pizzaSpot.position, pizzaSpot.rotation);
-        pizza.GetComponent<Rigidbody>().isKinematic = true;
+        bakedPizza = Instantiate(prefab, pizzaSpot.position, pizzaSpot.rotation);
+        bakedPizza.GetComponent<Rigidbody>().isKinematic = true;
+        Darken(bakedPizza);
 
         ClearPan();
-        Debug.Log("Pizza ready: " + pizza.type);
+        HideModel(panModel);
+        panIsOut = true;
+        Debug.Log("Pizza ready: " + bakedPizza.type);
+    }
+
+    void TurnIntoPizza()
+    {
+        HideModel(showDough);
+        HideModel(showSauce);
+        HideModel(showCheese);
+        HideModel(showPepperoni);
+
+        if (hasPepperoni)
+        {
+            ShowModel(showRawPepperoniPizza);
+        }
+        else
+        {
+            ShowModel(showRawCheesePizza);
+        }
+    }
+
+    void Darken(Ingredient pizza)
+    {
+        Transform pizzaModel = pizza.transform.Find("PizzaModel");
+
+        if (pizzaModel == null)
+        {
+            Debug.LogWarning("Name the pizza model inside the pizza prefab PizzaModel so it can get darker");
+            return;
+        }
+
+        Renderer[] renderers = pizzaModel.GetComponentsInChildren<Renderer>();
+
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            renderers[i].material.color = renderers[i].material.color * bakedTint;
+        }
     }
 
     void ShowModel(GameObject model)
@@ -141,5 +193,7 @@ public class OvenPan : MonoBehaviour
         HideModel(showSauce);
         HideModel(showCheese);
         HideModel(showPepperoni);
+        HideModel(showRawCheesePizza);
+        HideModel(showRawPepperoniPizza);
     }
 }
