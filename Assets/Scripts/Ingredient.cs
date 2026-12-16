@@ -1,7 +1,7 @@
 using UnityEngine;
 
-public enum IngredientType { Dough, Tomato, Meat, Cheese, CheesePizza, PepperoniPizza }
-public enum IngredientState { Raw, Chopped, Cooked, Rolled }
+public enum IngredientType { Dough, Tomato, Meat, Cheese }
+public enum IngredientState { Raw, Chopped, Cooked }
 
 [RequireComponent(typeof(Rigidbody))]
 public class Ingredient : MonoBehaviour
@@ -10,7 +10,6 @@ public class Ingredient : MonoBehaviour
     public IngredientState state = IngredientState.Raw;
     public GameObject modelRaw;
     public GameObject modelChopped;
-    public GameObject modelRolled;
     public Color cookedTint = new Color(0.7f, 0.6f, 0.5f);
     public float deleteBelowY = -2f;
 
@@ -26,7 +25,6 @@ public class Ingredient : MonoBehaviour
 
         if (modelRaw == null)     modelRaw = transform.Find("Model_Raw")?.gameObject;
         if (modelChopped == null) modelChopped = transform.Find("Model_Chopped")?.gameObject;
-        if (modelRolled == null)  modelRolled = transform.Find("Model_Rolled")?.gameObject;
 
         UpdateLooks();
     }
@@ -39,25 +37,14 @@ public class Ingredient : MonoBehaviour
 
     public bool NeedsCooking => type == IngredientType.Dough || type == IngredientType.Meat;
 
-    public bool IsPizza => type == IngredientType.CheesePizza || type == IngredientType.PepperoniPizza;
-
-    public bool IsFinished => IsPizza || (NeedsCooking ? state == IngredientState.Cooked
-                                                     : state == IngredientState.Chopped);
+    public bool IsFinished => NeedsCooking ? state == IngredientState.Cooked
+                                           : state == IngredientState.Chopped;
 
     [ContextMenu("Test: Chop")]
     public void Chop()
     {
         if (state != IngredientState.Raw) return;
         state = IngredientState.Chopped;
-        UpdateLooks();
-    }
-
-    [ContextMenu("Test: Roll")]
-    public void Roll()
-    {
-        if (state != IngredientState.Raw) return;
-        if (type != IngredientType.Dough) return;
-        state = IngredientState.Rolled;
         UpdateLooks();
     }
 
@@ -75,13 +62,9 @@ public class Ingredient : MonoBehaviour
 
     void UpdateLooks()
     {
-        bool raw = state == IngredientState.Raw;
-        bool rolled = state == IngredientState.Rolled;
-        bool chopped = state == IngredientState.Chopped || state == IngredientState.Cooked;
-
-        if (modelRaw != null)     modelRaw.SetActive(raw);
+        bool chopped = state != IngredientState.Raw;
+        if (modelRaw != null)     modelRaw.SetActive(!chopped);
         if (modelChopped != null) modelChopped.SetActive(chopped);
-        if (modelRolled != null)  modelRolled.SetActive(rolled);
     }
 
     public void Grab(Transform hand, Vector3 holdOffset)

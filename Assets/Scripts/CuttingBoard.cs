@@ -4,11 +4,9 @@ public class CuttingBoard : MonoBehaviour
 {
     public Transform chopSpot;
     public int chopsNeeded = 3;
-    public int rollsNeeded = 3;
 
     Ingredient current;
     int chops = 0;
-    int rolls = 0;
 
     void Update()
     {
@@ -16,7 +14,6 @@ public class CuttingBoard : MonoBehaviour
         {
             current = null;
             chops = 0;
-            rolls = 0;
         }
     }
 
@@ -36,7 +33,6 @@ public class CuttingBoard : MonoBehaviour
 
         current = ingredient;
         chops = 0;
-        rolls = 0;
         current.PlaceAt(chopSpot);
     }
 
@@ -59,28 +55,6 @@ public class CuttingBoard : MonoBehaviour
         if (chops >= chopsNeeded)
         {
             current.Chop();
-        }
-    }
-
-    public bool HasRawDough()
-    {
-        return HasRawIngredient() && current.type == IngredientType.Dough;
-    }
-
-    [ContextMenu("Test: Roll Once")]
-    public void AddRoll()
-    {
-        if (!HasRawDough())
-        {
-            return;
-        }
-
-        rolls = rolls + 1;
-        Debug.Log("Roll " + rolls + " / " + rollsNeeded);
-
-        if (rolls >= rollsNeeded)
-        {
-            current.Roll();
         }
     }
 }
