@@ -22,5 +22,5 @@ Unity 6, C#, Meta XR SDK, Meta Quest 2
  
 1. Open the project in Unity 6 with Android build support installed.
 2. Connect a Meta Quest headset with developer mode turned on.
-3. Build and run to the headset from **File > Build Settings**.
+3. Build and run to the headset from **File > Build Profiles**.
  
